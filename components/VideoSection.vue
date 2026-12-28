@@ -3,7 +3,7 @@
     <div class="container">
       <h2 class="section-title">סרטון מהקליניקה</h2>
       <p class="video-description">
-        הצצה קצרה לטיפולים, לגישה המקצועית ולתוצאות טבעיות.
+        הצצה קטנה למה שקורה בקליניקה שלנו...
       </p>
 
       <NuxtLink to="/videos" class="video-catalog-link">לכל הסרטונים</NuxtLink>

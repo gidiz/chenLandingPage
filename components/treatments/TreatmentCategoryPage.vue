@@ -20,6 +20,14 @@
       :cards="serviceCards"
       animated
     />
+
+    <section v-if="category.slug === 'hyperhidrosis'" class="page-section" v-reveal>
+      <div class="container page-card">
+        <h2>אזורי טיפול נוספים שמבוצעים בקליניקה לאחר ייעוץ רפואי מסודר</h2>
+        <p>כפות ידיים, פנים, חזה, אזורים אינטימיים, קרקפת ועורף.</p>
+      </div>
+    </section>
+
      <TreatmentVideoSection :category-slug="category.slug" />
      <section class="page-section" v-reveal>
       <div class="container page-grid">

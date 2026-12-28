@@ -236,6 +236,12 @@ project; it is transactional, insert-only, idempotent, and aborts if the live ca
 or FAQ baseline differs from its preconditions. After applying it, run the full
 `npm run rag:chunks:backfill` command to refresh all treatment and site-content chunks.
 
+Migration 014 applies Dr. Chen Pardo's content notes on top of that source: it rewords 123
+FAQ rows, removes 46 and updates three catalog texts, leaving 194 treatment FAQs. The live
+`treatment_questions` table is therefore the current source, and `treatment-faqs.json` is
+only the input of migration 013, which can no longer be re-run. Migration 014 aborts if a
+row changed since the notes were prepared; run the full chunk backfill after applying it.
+
 ## MCP Integrations
 
 This repository now includes a local MCP server for operational and analytics read access.
