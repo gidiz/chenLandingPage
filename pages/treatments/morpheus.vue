@@ -1,3 +1,3 @@
 <script setup>
-await navigateTo("/technology/rf-microneedling", { redirectCode: 301 });
+await navigateTo("/technology/morpheus8", { redirectCode: 301 });
 </script>
