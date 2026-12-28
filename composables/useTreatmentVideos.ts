@@ -19,6 +19,8 @@ export type TreatmentVideosResult = {
   videos: Ref<ClinicVideoRow[]>
 }
 
+// Used only when /api/videos fails. The static table predates the current categories and
+// service links, so categories such as botox and hyaluronic-acid, and all services, get no videos.
 const getStaticFallbackVideos = (
   categorySlug?: string,
   serviceSlug?: string,
@@ -62,9 +64,10 @@ export const useTreatmentVideos = (
           return getStaticFallbackVideos(categorySlug, serviceSlug)
         }),
     {
-      default: () => getStaticFallbackVideos(categorySlug, serviceSlug),
-      // Always re-fetch on navigation — prevents stale cache when DB data changes
-      getCachedData: () => undefined,
+      default: () => [],
+      // Hydrate from the server payload, but re-fetch on navigation so DB changes are picked up.
+      getCachedData: (key, nuxtApp) =>
+        nuxtApp.isHydrating ? nuxtApp.payload.data[key] : undefined,
     },
   )
 
