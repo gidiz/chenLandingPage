@@ -3,7 +3,7 @@ import { resolve } from "node:path"
 import { createClient } from "@supabase/supabase-js"
 import { createConsola } from "consola"
 
-const logger = createConsola({ tag: "chen-chunks" })
+const logger = createConsola({ defaults: { tag: "chen-chunks" } })
 
 const EMBEDDING_BATCH_SIZE = 64
 

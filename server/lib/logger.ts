@@ -5,5 +5,5 @@ const isVerbose = appEnv === "development" || appEnv === "local"
 
 export const logger = createConsola({
   level: isVerbose ? 4 : 3,
-  tag: "chen-api",
+  defaults: { tag: "chen-api" },
 })

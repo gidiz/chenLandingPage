@@ -43,7 +43,11 @@ function loadEnvFile(): void {
 loadEnvFile()
 
 // MCP server must write only to stderr to keep the stdio channel clean
-const mcpLogger = createConsola({ stderr: true, tag: "chen-mcp" })
+const mcpLogger = createConsola({
+  stdout: process.stderr,
+  stderr: process.stderr,
+  defaults: { tag: "chen-mcp" },
+})
 
 const DEFAULT_AWS_REGION = process.env.AWS_REGION || "us-east-1"
 const DEFAULT_GITHUB_REPOSITORY = process.env.GITHUB_REPOSITORY || "gidiz/chenLandingPage"
