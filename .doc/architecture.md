@@ -7,7 +7,7 @@
 - This document should describe the primary runtime components and how they interact.
 
 ## Context
-- This is a Nuxt 3 marketing site for a medical aesthetics clinic, with static hosting history.
+- This is a Nuxt 4 marketing site for a medical aesthetics clinic, with static hosting history.
 - The current configuration enables SSR; contact submission requires a running Nitro API, not static assets alone.
 - The UI is Hebrew and RTL, and the site is organized as a landing page plus treatment detail pages.
 

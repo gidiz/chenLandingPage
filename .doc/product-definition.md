@@ -55,7 +55,7 @@
 
 ## Constraints and Assumptions
 - Constraints:
-  - Nuxt 3 static-first deployment flow.
+  - Nuxt 4 static-first deployment flow.
   - Limited content and design bandwidth per iteration.
   - Compliance-safe language and conservative medical/clinical claims.
 - Assumptions:

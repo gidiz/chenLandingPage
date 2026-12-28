@@ -1,11 +1,11 @@
 # UI Rules
 
 ## Purpose
-- Keep UI changes consistent across the Nuxt 3 landing page.
+- Keep UI changes consistent across the Nuxt 4 landing page.
 - Prefer small, section-scoped edits with minimal side effects.
 
 ## Stack And Component Rules
-- Use Nuxt 3 and Vue components only.
+- Use Nuxt 4 and Vue components only.
 - Do not introduce React-only libraries (for example: sonner, lucide-react).
 - Reuse existing section components in components/ before creating new shared abstractions.
 

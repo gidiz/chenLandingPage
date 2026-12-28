@@ -11,6 +11,12 @@ export default defineNuxtConfig({
     prerender: {
       routes: ["/robots.txt"],
     },
+    // Nuxt 4 enables this check by default; the server scripts are not written for it yet.
+    typescript: {
+      tsConfig: {
+        compilerOptions: { noUncheckedIndexedAccess: false },
+      },
+    },
     ...(isDev
       ? {
           output: {
