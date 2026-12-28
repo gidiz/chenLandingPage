@@ -5,7 +5,7 @@ import { createConsola } from "consola"
 
 import { clinicVideoTable } from "../../composables/useClinicVideos"
 
-const logger = createConsola({ tag: "chen-video-seed" })
+const logger = createConsola({ defaults: { tag: "chen-video-seed" } })
 
 const loadDotEnvIfPresent = (): void => {
   const envPath = resolve(process.cwd(), ".env")

@@ -3,7 +3,7 @@ import { resolve } from "node:path"
 import postgres from "postgres"
 import { createConsola } from "consola"
 
-const logger = createConsola({ tag: "chen-migration" })
+const logger = createConsola({ defaults: { tag: "chen-migration" } })
 
 type Options = {
   file: string
