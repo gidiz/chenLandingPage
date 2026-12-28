@@ -46,22 +46,7 @@
       </div>
     </section>
 
-    <section class="page-section page-section--soft">
-      <div class="container">
-        <h2 class="section-title">כל הקטגוריות</h2>
-        <div class="page-cards-grid">
-          <NuxtLink
-            v-for="category in treatmentCategories"
-            :key="category.slug"
-            :to="`/${category.slug}`"
-            class="page-card page-card--link"
-          >
-            <h3>{{ category.title }}</h3>
-            <p>{{ category.description }}</p>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+    <CardGridSection title="כל הקטגוריות" :cards="categoryCards" />
     <section class="page-section">
       <div class="container page-grid">
         
@@ -81,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-const { treatmentCategories } = useTreatmentCatalog();
+const categoryCards = useTreatmentCategoryCards()
 
 useSeoMeta({
   title: 'מפת טיפולים אסתטיים ורפואיים | ד"ר חן פרדו',

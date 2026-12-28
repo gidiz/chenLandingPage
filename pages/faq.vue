@@ -6,14 +6,12 @@
       subtitle="ריכזנו כאן את השאלות שעולות הכי הרבה בפגישות הייעוץ: על טיפולים אסתטיים, הזעת יתר, זמני החלמה ותיאום ציפיות."
     />
 
-    <section class="page-section">
-      <div class="container faq-preview__items">
-        <article v-for="item in faqItems" :key="item.question" class="page-card">
-          <h2>{{ item.question }}</h2>
-          <p>{{ item.answer }}</p>
-        </article>
-      </div>
-    </section>
+    <CardGridSection
+      :cards="faqCards"
+      section-class="page-section"
+      grid-class="faq-preview__items"
+      :heading-level="2"
+    />
   </div>
 </template>
 
@@ -40,6 +38,11 @@ const faqItems = [
       "תלוי בטיפול. יש טיפולים עם תוצאה מהירה ויש כאלה שהתוצאה נבנית בהדרגה לאורך שבועות.",
   },
 ];
+const faqCards = faqItems.map((item) => ({
+  key: item.question,
+  title: item.question,
+  description: item.answer,
+}))
 
 const seoDescription =
   "תשובות לשאלות נפוצות על טיפולים אסתטיים והזעת יתר בקליניקה של ד\"ר חן פרדו בכפר סבא: התאמה אישית, תהליך הטיפול, זמני החלמה ותוצאות."
