@@ -15,6 +15,7 @@
 - `app.vue` is the top-level composition layer that wraps the active page in the default layout.
 - `pages/` defines routes and page-level entry points.
 - `components/` contains reusable page sections and treatment-specific UI.
+- `components/CardGridSection.vue` renders the shared treatment and FAQ card grids; callers supply their content, links, presentation, and reveal behavior. `composables/useTreatmentCategoryCards.ts` maps catalog categories for both category listings.
 - `composables/useTreatmentCatalog.ts` and `composables/treatment-catalog/` provide treatment catalog data and lookup helpers.
 - `plugins/analytics.client.ts` handles client-side analytics, page views, and custom event tracking.
 - `server/mcp/index.ts` exposes a local MCP server with read-only tools for GA4 Admin, GA4 Data, GTM, AWS, and GitHub.

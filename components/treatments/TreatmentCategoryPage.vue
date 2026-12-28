@@ -15,22 +15,11 @@
       :subtitle="`<p>${category.description}</p><p>${category.intro}</p>`"
     />
 
-    <section class="page-section page-section--soft" v-reveal>
-      <div class="container">
-        <h2 class="section-title">תתי-הטיפולים בקטגוריה</h2>
-        <div class="page-cards-grid reveal--stagger" v-reveal>
-          <NuxtLink
-            v-for="service in category.services"
-            :key="service.slug"
-            :to="`/${category.slug}/${service.slug}`"
-            class="page-card page-card--link"
-          >
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.shortDescription }}</p>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+    <CardGridSection
+      title="תתי-הטיפולים בקטגוריה"
+      :cards="serviceCards"
+      animated
+    />
      <TreatmentVideoSection :category-slug="category.slug" />
      <section class="page-section" v-reveal>
       <div class="container page-grid">
@@ -71,6 +60,15 @@ if (!category) {
     statusMessage: "Treatment category not found",
   })
 }
+
+const serviceCards = computed(() =>
+  category.services.map((service) => ({
+    key: service.slug,
+    title: service.title,
+    description: service.shortDescription,
+    to: `/${category.slug}/${service.slug}`,
+  })),
+)
 
 const route = useRoute()
 const canonicalUrl = `https://drchenpardo.co.il${route.path}`

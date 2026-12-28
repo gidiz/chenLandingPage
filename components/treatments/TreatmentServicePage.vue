@@ -33,33 +33,11 @@
 
     <TreatmentVideoSection :category-slug="category.slug" :service-slug="service.slug" />
 
-    <section class="page-section page-section--soft" v-reveal>
-      <div class="container">
-        <h2 class="section-title">עוד טיפולים ב{{ category.shortTitle }}</h2>
-        <div class="page-cards-grid reveal--stagger" v-reveal>
-          <NuxtLink
-            v-for="relatedService in relatedServices"
-            :key="relatedService.slug"
-            :to="`/${category.slug}/${relatedService.slug}`"
-            class="page-card page-card--link"
-          >
-            <h3>{{ relatedService.title }}</h3>
-            <p>{{ relatedService.shortDescription }}</p>
-          </NuxtLink>
-
-          <NuxtLink
-            :to="`/${category.slug}`"
-            class="page-card page-card--link page-card--accent"
-          >
-            <h3>חזרה לעמוד הקטגוריה</h3>
-            <p>
-              לעמוד המרכזי של {{ category.title }} עם כל הטיפולים וההסבר הרחב על
-              תחום הטיפול.
-            </p>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+    <CardGridSection
+      :title="`עוד טיפולים ב${category.shortTitle}`"
+      :cards="relatedServiceCards"
+      animated
+    />
   </div>
 </template>
 
@@ -86,6 +64,21 @@ const { category, service } = result
 const relatedServices = category.services.filter(
   (relatedService) => relatedService.slug !== service.slug,
 )
+const relatedServiceCards = computed(() => [
+  ...relatedServices.map((relatedService) => ({
+    key: `/${category.slug}/${relatedService.slug}`,
+    title: relatedService.title,
+    description: relatedService.shortDescription,
+    to: `/${category.slug}/${relatedService.slug}`,
+  })),
+  {
+    key: `/${category.slug}`,
+    title: 'חזרה לעמוד הקטגוריה',
+    description: `לעמוד המרכזי של ${category.title} עם כל הטיפולים וההסבר הרחב על תחום הטיפול.`,
+    to: `/${category.slug}`,
+    accent: true,
+  },
+])
 
 const route = useRoute()
 const canonicalUrl = `https://drchenpardo.co.il${route.path}`
