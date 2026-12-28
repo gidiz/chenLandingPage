@@ -24,7 +24,7 @@
     "@supabase/supabase-js": "^2.57.0",
     "consola": "^3.4.2",
     "googleapis": "^154.1.0",
-    "nuxt": "^3.17.4",
+    "nuxt": "^4.7.1",
     "postgres": "^3.4.5",
     "vue": "^3.5.15",
     "vue-router": "^4.5.1",

@@ -34,7 +34,7 @@ Follow `.rule/coding-rules.md`:
 ## UI Rules
 
 Follow `.rule/ui-rules.md`:
-- Use Nuxt 3 and Vue components only — no React libraries.
+- Use Nuxt 4 and Vue components only — no React libraries.
 - Reuse existing components in `components/` before creating new abstractions.
 - Edit active global styles in `assets/css/index.css` only — not `public/assets/css`.
 - Mobile-first: all new UI must be readable and tappable at 360px, 768px, 1024px+.

@@ -2,7 +2,7 @@
 
 ## Purpose
 - Define consistent expectations for test coverage, test design, and release confidence.
-- Align validation with this Nuxt 3 landing-page project's real build and deploy flow.
+- Align validation with this Nuxt 4 landing-page project's real build and deploy flow.
 
 ## Scope
 - Apply these rules to unit, integration, and end-to-end tests.

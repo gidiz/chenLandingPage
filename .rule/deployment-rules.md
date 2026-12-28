@@ -5,7 +5,7 @@
 
 ## Technology Stack
 
-- **Runtime**: Node.js with Nuxt 3 and Vue 3
+- **Runtime**: Node.js with Nuxt 4 and Vue 3
 - **Rendering**: SSR enabled in current Nuxt config; static prerendering remains available
 - **Styling**: CSS with custom properties, responsive mobile-first
 - **Package Manager**: npm (with package-lock.json)
